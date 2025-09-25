@@ -1,15 +1,40 @@
+import { useNavigation } from '@react-navigation/native';
+import { ScreenNames } from 'app/constants/screenNames';
 import useLocation from 'app/hooks/useLocation';
-import React, { FC } from 'react';
-import { Text, View } from 'react-native';
+import { IWorkShift } from 'app/models/WorkShifts/workShift';
+import ScreenLayout from 'app/presentation/components/ScreenLayout/ScreenLayout';
+import { RootNavProp } from 'app/presentation/navigation/types/types';
+import { observer } from 'mobx-react-lite';
+import React, { FC, useCallback, useEffect, useMemo } from 'react';
+import { ActivityIndicator } from 'react-native';
+import WorkShiftsScreenViewModel from './WorkShiftsScreenViewModel';
+import WorkShiftList from './parts/WorkShiftList';
 
 interface WorkShiftsScreenProps {}
 
 const WorkShiftsScreen: FC<WorkShiftsScreenProps> = ({}) => {
+  const { navigate } = useNavigation<RootNavProp>();
+  const { fetchWorkShifts, workShifts, isLoading } = useMemo(
+    () => WorkShiftsScreenViewModel,
+    [],
+  );
   const { isGettingLocation, locationStatus, coords } = useLocation();
+
+  useEffect(() => {
+    if (coords) {
+      fetchWorkShifts(coords);
+    }
+  }, [coords]);
+
+  const handleNavigateToWorkShift = useCallback((item: IWorkShift) => {
+    navigate(ScreenNames.WorkShiftDetail, { item });
+  }, []);
   return (
-    <View>
-      <Text>WorkSList</Text>
-    </View>
+    <ScreenLayout>
+      {isLoading && <ActivityIndicator size="large" />}
+
+      <WorkShiftList items={workShifts} onPress={handleNavigateToWorkShift} />
+    </ScreenLayout>
   );
 };
-export default WorkShiftsScreen;
+export default observer(WorkShiftsScreen);
