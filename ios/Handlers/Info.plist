@@ -31,8 +31,6 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string></string>
 	<key>RCTNewArchEnabled</key>
 	<true/>
 	<key>UILaunchStoryboardName</key>
@@ -47,6 +45,12 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Для корректной работы приложения нам необходимо знать ваше местоположение</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Для корректной работы приложения нам необходимо знать ваше местоположение</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Для корректной работы приложения нам необходимо знать ваше местоположение</string>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 </dict>
