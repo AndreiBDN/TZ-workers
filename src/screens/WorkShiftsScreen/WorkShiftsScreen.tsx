@@ -6,7 +6,7 @@ import ScreenLayout from 'app/presentation/components/ScreenLayout/ScreenLayout'
 import { RootNavProp } from 'app/presentation/navigation/types/types';
 import { observer } from 'mobx-react-lite';
 import React, { FC, useCallback, useEffect, useMemo } from 'react';
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, Text } from 'react-native';
 import WorkShiftsScreenViewModel from './WorkShiftsScreenViewModel';
 import WorkShiftList from './parts/WorkShiftList';
 
@@ -29,10 +29,13 @@ const WorkShiftsScreen: FC<WorkShiftsScreenProps> = ({}) => {
   const handleNavigateToWorkShift = useCallback((item: IWorkShift) => {
     navigate(ScreenNames.WorkShiftDetail, { item });
   }, []);
+
+  if (isGettingLocation) {
+    return <Text>Подождите, получаем ваше местоположение</Text>;
+  }
   return (
     <ScreenLayout>
       {isLoading && <ActivityIndicator size="large" />}
-
       <WorkShiftList items={workShifts} onPress={handleNavigateToWorkShift} />
     </ScreenLayout>
   );

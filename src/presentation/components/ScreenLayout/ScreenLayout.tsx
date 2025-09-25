@@ -17,5 +17,10 @@ const ScreenLayout: FC<ScreenLayoutProps> = ({ children }) => {
 export default memo(ScreenLayout);
 
 const styles = StyleSheet.create({
-  container: { flex: 1, paddingHorizontal: 10, backgroundColor: '#fff' },
+  container: {
+    flex: 1,
+    paddingHorizontal: 10,
+    paddingTop: 10,
+    backgroundColor: '#fff',
+  },
 });

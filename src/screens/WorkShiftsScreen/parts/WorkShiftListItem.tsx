@@ -16,11 +16,20 @@ const WorkShiftListItem: FC<WorkShiftListItemProps> = ({ item, onPress }) => {
     dateStartByCity,
     timeStartByCity,
     timeEndByCity,
-    address,
+    planWorkers,
+    currentWorkers,
   } = item;
   return (
     <Pressable onPress={() => onPress(item)}>
-      <View style={styles.container}>
+      <View
+        style={[
+          styles.container,
+          {
+            backgroundColor:
+              currentWorkers < planWorkers ? '#9fedcbff' : '#ccdeecff',
+          },
+        ]}
+      >
         <Text style={styles.label}>{companyName}</Text>
         <KeyValueItem label="Дата" value={`${dateStartByCity}`} />
         <KeyValueItem
@@ -28,7 +37,18 @@ const WorkShiftListItem: FC<WorkShiftListItemProps> = ({ item, onPress }) => {
           value={`${timeStartByCity} - ${timeEndByCity}`}
         />
         <KeyValueItem label="Адрес" value={companyName} />
-        <KeyValueItem label="Цена" value={`${priceWorker} руб.`} />
+        <KeyValueItem
+          label="сумма выплаты за смену (в рублях)"
+          value={`${priceWorker} руб.`}
+        />
+        <KeyValueItem
+          label="Требуется человек"
+          value={
+            planWorkers - currentWorkers < 1
+              ? '-'
+              : `${planWorkers - currentWorkers}`
+          }
+        />
         <KeyValueItem label="Рейтинг клиентов" value={`${customerRating}`} />
       </View>
     </Pressable>

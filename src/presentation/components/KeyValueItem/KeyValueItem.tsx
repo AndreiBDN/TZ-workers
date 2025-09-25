@@ -3,13 +3,13 @@ import { StyleSheet, Text, View } from 'react-native';
 
 interface KeyValueItemProps {
   label: string;
-  value?: string;
+  value?: string | number;
 }
 
 const KeyValueItem: FC<KeyValueItemProps> = ({ label, value }) => {
   return (
     <View style={styles.infoItem}>
-      <Text>{label}:</Text>
+      <Text style={styles.label}>{label}:</Text>
       <Text>{value || '-'}</Text>
     </View>
   );
@@ -22,8 +22,8 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   infoItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'space-between',
+    marginBottom: 10,
   },
 });

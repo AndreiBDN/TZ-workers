@@ -12,3 +12,8 @@ export type RootNavigatorParamsList = {
 export type RootNavProp = NativeStackNavigationProp<RootNavigatorParamsList>;
 
 export type NavigateRouteProp<T> = RouteProp<RootNavigatorParamsList, T>;
+
+export type RootRouteProps<RouteName extends keyof ScreenParamList> = RouteProp<
+  ScreenParamList,
+  RouteName
+>;
